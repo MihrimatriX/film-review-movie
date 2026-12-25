@@ -4,7 +4,7 @@ import { WatchlistButton } from "@/components/library/WatchlistButton";
 import { PosterCardDogEar } from "@/components/PosterCardDogEar";
 import { useUi } from "@/components/ui/UiProvider";
 import type { LibraryItem } from "@/lib/user-library";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 

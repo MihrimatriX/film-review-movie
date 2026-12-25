@@ -33,7 +33,9 @@ export function AdminLoginForm() {
         setError(
           res.status === 429
             ? "Çok fazla deneme — birkaç dakika sonra tekrar deneyin"
-            : "Geçersiz şifre",
+            : res.status === 503
+              ? "Yönetim paneli kapalı: sunucuda ADMIN_PASSWORD tanımlı değil"
+              : "Geçersiz şifre",
         );
         return;
       }

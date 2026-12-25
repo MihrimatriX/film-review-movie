@@ -1,6 +1,6 @@
 import { DragScroll } from "@/components/DragScroll";
 import type { MovieTmdbExtras } from "@/lib/catalog";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 
 type Labels = {

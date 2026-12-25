@@ -9,7 +9,7 @@ import {
   formatReadingTime,
 } from "@/lib/blog-utils";
 import type { Locale } from "@/lib/i18n";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 

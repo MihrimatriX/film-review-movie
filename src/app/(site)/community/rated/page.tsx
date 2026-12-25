@@ -8,7 +8,7 @@ import { formatNameHeading, t } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n-server";
 import { buildDetailMetadata } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 
 export async function generateMetadata(): Promise<Metadata> {

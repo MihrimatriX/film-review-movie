@@ -23,7 +23,7 @@ import {
 import { breadcrumbNode, movieNode, webPageNode } from "@/lib/seo/json-ld";
 import { buildDetailMetadata } from "@/lib/seo/metadata";
 import type { Movie } from "@/lib/types";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 

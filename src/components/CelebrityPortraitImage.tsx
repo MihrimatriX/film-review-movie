@@ -1,7 +1,7 @@
 "use client";
 
 import { CELEBRITY_IMAGE_PLACEHOLDER } from "@/lib/celebrity-image";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import { useState } from "react";
 
 type Props = {

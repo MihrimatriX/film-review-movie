@@ -20,7 +20,7 @@ import {
   webPageNode,
 } from "@/lib/seo/json-ld";
 import { buildDetailMetadata } from "@/lib/seo/metadata";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 

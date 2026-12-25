@@ -3,6 +3,11 @@ node_modules
 .git
 old
 *.md
-.env*.local
+# Sirlar imaja girmesin (standalone cikti .env dosyasini kopyalar)
+.env*
+!.env.example
+out
+pages-dist
+.pages-stash
 npm-debug.log*
 .DS_Store
