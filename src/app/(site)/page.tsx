@@ -11,7 +11,7 @@ import { pickSearchParam, readSearchParams } from "@/lib/listing-sort";
 import { buildDetailMetadata } from "@/lib/seo/metadata";
 import { isTmdbConfigured } from "@/lib/tmdb";
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 

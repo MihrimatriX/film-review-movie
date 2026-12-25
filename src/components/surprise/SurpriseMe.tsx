@@ -8,12 +8,12 @@ import {
   pickSurprise,
 } from "@/lib/catalog-client";
 import type { SurprisePick } from "@/lib/types";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-type Phase = "idle" | "loading" | "spinning" | "done" | "error";
+type Phase = "loading" | "spinning" | "done" | "error";
 
 export function DiceIcon({ className = "" }: { className?: string }) {
   return (
@@ -69,7 +69,7 @@ export function SurpriseMe() {
 
 function SurpriseDialog({ onClose }: { onClose: () => void }) {
   const { ui } = useUi();
-  const [phase, setPhase] = useState<Phase>("idle");
+  const [phase, setPhase] = useState<Phase>("loading");
   const [picks, setPicks] = useState<SurprisePick[]>([]);
   const [front, setFront] = useState(0);
   const [back, setBack] = useState(1);
@@ -164,7 +164,7 @@ function SurpriseDialog({ onClose }: { onClose: () => void }) {
 
   useEffect(() => {
     // Modal açılır açılmaz ilk çevirmeyi başlat.
-    void spin();
+    raf.current = requestAnimationFrame(() => void spin());
     return () => cancelAnimationFrame(raf.current);
   }, [spin]);
 

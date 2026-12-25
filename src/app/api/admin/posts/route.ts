@@ -1,5 +1,6 @@
 import { readPosts, writePosts } from "@/lib/data-file";
 import type { BlogPost } from "@/lib/types";
+import { uniqueSlug } from "@/lib/slug";
 import { NextResponse } from "next/server";
 
 export async function GET() {
@@ -16,13 +17,11 @@ export async function POST(request: Request) {
   }
 
   const posts = await readPosts();
-  const slug =
-    body.slug?.trim() ||
-    body.title
-      ?.toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "") ||
-    `post-${Date.now()}`;
+  const slug = uniqueSlug(
+    body.slug?.trim() || body.title,
+    posts,
+    `post-${Date.now()}`,
+  );
 
   const post: BlogPost = {
     id: crypto.randomUUID(),

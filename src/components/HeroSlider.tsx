@@ -4,7 +4,7 @@ import { DragScroll } from "@/components/DragScroll";
 import type { HeroSlide } from "@/lib/home-hero";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 

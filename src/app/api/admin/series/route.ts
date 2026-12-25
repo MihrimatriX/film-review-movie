@@ -1,10 +1,10 @@
 import { readSeriesList, writeSeriesList } from "@/lib/data-file";
 import type { Series, SeriesCast, SeriesSeason } from "@/lib/types";
+import { uniqueSlug } from "@/lib/slug";
 import { NextResponse } from "next/server";
 
-function asSeriesPayload(body: Partial<Series>): Omit<Series, "id"> {
+function asSeriesPayload(body: Partial<Series>): Omit<Series, "id" | "slug"> {
   return {
-    slug: body.slug?.trim() || "series",
     title: body.title?.trim() || "Untitled",
     yearLabel: body.yearLabel?.trim() || "",
     rating: typeof body.rating === "number" ? body.rating : 0,
@@ -45,13 +45,11 @@ export async function POST(request: Request) {
 
   const list = await readSeriesList();
   const base = asSeriesPayload(body);
-  const slug =
-    base.slug !== "series"
-      ? base.slug
-      : base.title
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "") || `series-${Date.now()}`;
+  const slug = uniqueSlug(
+    body.slug?.trim() || base.title,
+    list,
+    `series-${Date.now()}`,
+  );
 
   const item: Series = {
     id: crypto.randomUUID(),

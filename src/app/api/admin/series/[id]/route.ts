@@ -1,5 +1,6 @@
 import { readSeriesList, writeSeriesList } from "@/lib/data-file";
 import type { Series, SeriesCast, SeriesSeason } from "@/lib/types";
+import { uniqueSlug } from "@/lib/slug";
 import { NextResponse } from "next/server";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -34,7 +35,7 @@ export async function PUT(request: Request, { params }: Ctx) {
     ...prev,
     ...body,
     id: prev.id,
-    slug: body.slug?.trim() || prev.slug,
+    slug: uniqueSlug(body.slug, list, prev.slug, prev.id),
     title: body.title?.trim() || prev.title,
     yearLabel: body.yearLabel?.trim() ?? prev.yearLabel,
     rating: typeof body.rating === "number" ? body.rating : prev.rating,

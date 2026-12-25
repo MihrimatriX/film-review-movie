@@ -60,10 +60,10 @@ Proje kökünde bir `.env.local` dosyası oluşturun:
 # zorunlu degil ama siddetle onerilir
 TMDB_API_KEY=your_tmdb_api_key
 
-# admin panel sifresi (tanimlanmazsa varsayilan: admin123)
+# admin panel sifresi (gelistirmede tanimlanmazsa: admin123, production'da tanimlanmazsa panel kapali)
 ADMIN_PASSWORD=your_strong_password
 
-# opsiyonel - admin oturum cerezini imzalayan sir (tanimlanmazsa sifreden turetilir)
+# opsiyonel - admin oturum cerezinin imzasina sifreyle birlikte katilan sir
 ADMIN_SESSION_SECRET=long_random_string
 
 # opsiyonel - canonical URL/SEO
@@ -102,10 +102,14 @@ Windows'ta yerel `build:pages` çıktısında Next.js 16.3'ün bir hatası yüz�
 ## Docker ile çalıştırma
 
 ```bash
+cp .env.example .env                    # değerleri doldurun
+docker network create proxy-network     # ağ yoksa bir kez
 docker compose up --build
 ```
 
-Uygulama `3000` portunda açılır. `data/` klasörü konteynerde `/app/data` olarak bağlanır, `ADMIN_PASSWORD` değeri compose ortamından okunabilir.
+Uygulama [http://localhost:31784](http://localhost:31784) adresinde açılır. `data/` klasörü konteynerde `/app/data` olarak bağlanır.
+
+Compose değişkenleri `.env.local` dosyasından değil `.env` dosyasından okur ve konteynere ortam değişkeni olarak verir; `.env` dosyası imaja kopyalanmaz. `NEXT_PUBLIC_SITE_URL` derleme sırasında koda gömüldüğü için değiştirince imajı yeniden derleyin.
 
 ## Komutlar
 
@@ -115,6 +119,8 @@ npm run build  # production build
 npm run start  # production server
 npm run build:pages # GitHub Pages icin statik cikti (pages-dist/)
 npm run lint   # eslint
+npm run typecheck   # TypeScript tip denetimi
+npm test       # birim testleri (Node.js 22.18 veya ustu)
 npm run tmdb:test   # TMDB_API_KEY ile API'ye tek istek (configuration)
 ```
 
@@ -139,13 +145,15 @@ Uygulama verileri şu JSON dosyalarından okur:
 - `data/posts.json`
 - `data/user.json`
 
+Görsel alanlarına herhangi bir `https` adresi yazılabilir. Unsplash, TMDB ve YouTube görselleri Next.js tarafından küçültülür, diğerleri olduğu gibi yüklenir.
+
 Yönetim panelinden yapılan değişiklikler bu dosyalara yazılır. Docker'da `./data` bir volume olduğu için değişiklikler konteyner yeniden başlasa da kalır.
 
 ## Yönetim paneli girişi
 
-Giriş `POST /api/admin/login` ile yapılır. Başarılı girişte `admin_session` çerezi oluşur. Çerezin değeri HMAC-SHA256 ile imzalanmış, süresi olan bir jetondur, bu yüzden elle yazılan ya da değiştirilen çerezler reddedilir. Şifre sabit zamanlı karşılaştırılır ve aynı IP'den 10 dakikada 8 hatalı denemeden sonra `429` döner. `/admin/*` ve `/api/admin/*` rotalarını `proxy` korur; `ADMIN_PASSWORD` değişince eski oturumlar geçersiz olur.
+Giriş `POST /api/admin/login` ile yapılır. Başarılı girişte `admin_session` çerezi oluşur. Çerezin değeri HMAC-SHA256 ile imzalanmış, süresi olan bir jetondur, bu yüzden elle yazılan ya da değiştirilen çerezler reddedilir. Şifre sabit zamanlı karşılaştırılır; 10 dakika içinde aynı IP'den 8 ya da toplamda 60 hatalı denemeden sonra `429` döner. `/admin/*` ve `/api/admin/*` rotalarını `proxy` korur; `ADMIN_PASSWORD` değişince eski oturumlar geçersiz olur.
 
-Canlıya çıkarken mutlaka kendi `ADMIN_PASSWORD` değerinizi tanımlayın. Varsayılan `admin123` yalnızca demo ve geliştirme içindir.
+Varsayılan `admin123` şifresi yalnızca `npm run dev` ile çalışır. Production'da (`npm start`, Docker) `ADMIN_PASSWORD` tanımlı değilse yönetim paneli kapalı kalır ve giriş `503` döner.
 
 ## Proje yapısı
 
@@ -157,8 +165,13 @@ src/
 data/           # yerel JSON verileri
 public/         # statik varliklar
 scripts/        # TMDB testi ve GitHub Pages derleme betigi
+tests/          # birim testleri (Node'un yerlesik test araci)
 ```
 
 ## Notlar
 
 TMDB anahtarı olmadan da uygulama çalışır, yalnızca TMDB içerikleri yerine yerel örnekler görünür. Topluluk ve profil bölümlerinin bir kısmı demo verisi gösterir. TMDB kullanım bildirimi sitenin alt kısmında yer alır.
+
+## Lisans
+
+Kod [MIT lisansı](./LICENSE) ile sunulur. TMDB logosu ve verileri ile film görselleri kendi sahiplerine aittir.

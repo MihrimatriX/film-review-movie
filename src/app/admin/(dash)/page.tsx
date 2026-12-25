@@ -21,9 +21,9 @@ export default async function AdminHomePage() {
         Dashboard
       </h1>
       <p className="mt-2 text-sm text-[var(--cv-muted)]">
-        Varsayılan şifre: ortam değişkeni{" "}
-        <code className="text-[var(--cv-accent)]">ADMIN_PASSWORD</code> yoksa{" "}
-        <code className="text-[var(--cv-accent)]">admin123</code>.
+        Şifre{" "}
+        <code className="text-[var(--cv-accent)]">ADMIN_PASSWORD</code> ortam
+        değişkeninden gelir; production’da tanımlı değilse panel kapalı kalır.
       </p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="rounded border border-[var(--cv-border)] bg-[var(--cv-card)] p-4">

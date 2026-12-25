@@ -1,5 +1,5 @@
 import type { Movie } from "@/lib/types";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 
 export function MovieListRow({ movie }: { movie: Movie }) {

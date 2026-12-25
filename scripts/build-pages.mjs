@@ -36,17 +36,30 @@ function build(locale, basePath) {
   });
 }
 
+const stashPath = (rel) => join(stash, rel.replaceAll("/", "__"));
+
+/** Kenara alınan kaynakları yerine koyar; ikisi de varsa dokunmaz, elle bakılması gerekir. */
+function restoreSources() {
+  for (const rel of serverOnly) {
+    if (!existsSync(stashPath(rel))) continue;
+    if (existsSync(join(root, rel))) {
+      throw new Error(
+        `${rel} hem projede hem .pages-stash içinde var; birini elle kaldırın.`,
+      );
+    }
+    renameSync(stashPath(rel), join(root, rel));
+  }
+  rmSync(stash, { recursive: true, force: true });
+}
+
+// Önceki derleme yarıda kesildiyse (Ctrl+C) admin/api kaynakları hâlâ stash'tedir.
+restoreSources();
 rmSync(dist, { recursive: true, force: true });
-rmSync(stash, { recursive: true, force: true });
 mkdirSync(stash);
 
-const moved = [];
 try {
   for (const rel of serverOnly) {
-    if (!existsSync(join(root, rel))) continue;
-    const to = join(stash, rel.replaceAll("/", "__"));
-    renameSync(join(root, rel), to);
-    moved.push([to, join(root, rel)]);
+    if (existsSync(join(root, rel))) renameSync(join(root, rel), stashPath(rel));
   }
 
   build("tr", base);
@@ -55,8 +68,7 @@ try {
   build("en", `${base}/en`);
   cpSync(join(root, "out"), join(dist, "en"), { recursive: true });
 } finally {
-  for (const [from, to] of moved) renameSync(from, to);
-  rmSync(stash, { recursive: true, force: true });
+  restoreSources();
 }
 
 console.log(`\nGitHub Pages çıktısı hazır: ${dist}`);

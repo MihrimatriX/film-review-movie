@@ -28,6 +28,8 @@ const STATIC_PATHS: { path: string; changeFrequency: MetadataRoute.Sitemap[numbe
   ];
 
 export const dynamic = "force-static";
+/** Sunucu modunda panelden eklenen içerik ve TMDB kayıtları saatte bir yansır. */
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

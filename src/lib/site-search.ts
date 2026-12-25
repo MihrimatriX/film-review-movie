@@ -203,7 +203,7 @@ function actingRole(role: string): boolean {
 function directorRole(role: string): boolean {
   const r = fold(role);
   return (
-    r.includes("direct") || r.includes("yönetmen") || r.includes("directing")
+    r.includes("direct") || r.includes("yonetmen") || r.includes("directing")
   );
 }
 

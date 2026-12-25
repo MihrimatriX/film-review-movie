@@ -1,11 +1,17 @@
 services:
   web:
     container_name: afu-movie-review
-    build: .
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
     ports:
       - "31784:3000"
     environment:
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-changeme}
+      # Boş bırakılırsa yönetim paneli kapalı kalır.
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:-}
+      TMDB_API_KEY: ${TMDB_API_KEY:-}
     volumes:
       - ./data:/app/data
     networks:

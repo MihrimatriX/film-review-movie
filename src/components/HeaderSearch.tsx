@@ -5,7 +5,7 @@ import type { SiteSearchResponse, SiteSearchScope } from "@/lib/site-search";
 import { IS_STATIC_SITE, loadStaticCatalog } from "@/lib/catalog-client";
 import { parseYearFromSearchQuery, runSiteSearch } from "@/lib/site-search";
 import type { Locale } from "@/lib/i18n";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -176,29 +176,25 @@ export function HeaderSearch({
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const seqRef = useRef(0);
 
   const [rawQ, setRawQ] = useState("");
   const [scope, setScope] = useState<SiteSearchScope>("all");
   const debouncedQ = useDebounced(rawQ, 280);
-  const [data, setData] = useState<SiteSearchResponse | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState<{
+    key: string;
+    data: SiteSearchResponse;
+  } | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
 
   const trimmed = rawQ.trim();
   const debouncedTrim = debouncedQ.trim();
+  const requestKey = debouncedTrim ? `${scope}:${debouncedTrim}` : "";
+  const data = requestKey ? (result?.data ?? null) : null;
+  const loading = requestKey !== "" && result?.key !== requestKey;
 
   useEffect(() => {
-    if (!debouncedTrim) {
-      seqRef.current += 1;
-      setData(null);
-      setLoading(false);
-      return;
-    }
-
-    const myId = ++seqRef.current;
+    if (!requestKey) return;
     const ac = new AbortController();
-    setLoading(true);
 
     (async () => {
       try {
@@ -211,20 +207,22 @@ export function HeaderSearch({
             `/api/search?q=${encodeURIComponent(debouncedTrim)}&scope=${scope}`,
             { signal: ac.signal },
           );
+          if (!r.ok) throw new Error(String(r.status));
           json = (await r.json()) as SiteSearchResponse;
         }
-        if (seqRef.current === myId) setData(json);
-      } catch (e) {
-        if ((e as Error).name !== "AbortError" && seqRef.current === myId) {
-          setData({ movies: [], series: [], people: [] });
+        if (!ac.signal.aborted) setResult({ key: requestKey, data: json });
+      } catch {
+        if (!ac.signal.aborted) {
+          setResult({
+            key: requestKey,
+            data: { movies: [], series: [], people: [] },
+          });
         }
-      } finally {
-        if (seqRef.current === myId) setLoading(false);
       }
     })();
 
     return () => ac.abort();
-  }, [debouncedTrim, scope]);
+  }, [requestKey, debouncedTrim, scope]);
 
   useEffect(() => {
     if (!panelOpen) return;
@@ -412,6 +410,7 @@ export function HeaderSearch({
             value={rawQ}
             onChange={(e) => {
               setRawQ(e.target.value);
+              if (!e.target.value.trim()) setResult(null);
               setPanelOpen(true);
             }}
             onFocus={() => setPanelOpen(true)}

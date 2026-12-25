@@ -2,7 +2,7 @@
 
 import { useHoverLift } from "@/components/motion/useHoverLift";
 import type { Series } from "@/lib/types";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { useRef } from "react";
 

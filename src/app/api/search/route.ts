@@ -26,7 +26,7 @@ function parseScope(v: string | null): SiteSearchScope {
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const q = searchParams.get("q") ?? "";
+  const q = (searchParams.get("q") ?? "").slice(0, 100);
   const scope = parseScope(searchParams.get("scope"));
 
   if (!q.trim()) {

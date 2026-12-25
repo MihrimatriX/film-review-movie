@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import { useRef } from "react";
 
 /** Detay sayfası posteri: imleçle eğilen, ışık yansımalı büyük 3D poster. */

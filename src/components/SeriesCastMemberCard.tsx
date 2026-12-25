@@ -2,7 +2,7 @@
 
 import { useHoverLift } from "@/components/motion/useHoverLift";
 import type { SeriesCast } from "@/lib/types";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import { useRef } from "react";
 
 export function SeriesCastMemberCard({
