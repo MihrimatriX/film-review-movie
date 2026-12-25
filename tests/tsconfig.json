@@ -1,0 +1,6 @@
+{
+  // Testler ayrı denetlenir: `build:pages` derlemesi src/app/api klasörünü içermez.
+  "extends": "../tsconfig.json",
+  "include": ["../next-env.d.ts", "**/*.mts"],
+  "exclude": []
+}

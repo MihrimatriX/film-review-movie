@@ -9,7 +9,7 @@
     "build:pages": "node scripts/build-pages.mjs",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p tests",
     "test": "node --import ./tests/register.mjs --test \"tests/*.test.mts\"",
     "tmdb:test": "node scripts/tmdb-test.mjs"
   },
